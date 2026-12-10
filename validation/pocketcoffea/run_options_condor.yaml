@@ -1,5 +1,5 @@
 # condor@lxplus run options (merged on top of the executor defaults)
-ignore-grid-certificate: true   # CMS Open Data on eospublic: no VOMS proxy
+ignore-grid-certificate: true # CMS Open Data on eospublic: no VOMS proxy
 worker-image: /cvmfs/unpacked.cern.ch/gitlab-registry.cern.ch/cms-analysis/general/pocketcoffea:lxplus-el9-latest
 queue: microcentury
 scaleout: 2

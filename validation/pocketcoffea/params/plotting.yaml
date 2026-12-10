@@ -1,5 +1,5 @@
 plotting_style:
-  cms_label: "Open Data, Private work"   # read by make-plots (has_custom_title)
+  cms_label: "Open Data, Private work" # read by make-plots (has_custom_title)
   labels_mc:
     DYJetsToLL: "DY+jets"
   colors_mc:
