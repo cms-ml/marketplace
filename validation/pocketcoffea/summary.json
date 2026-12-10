@@ -1,0 +1,40 @@
+{
+  "pocketcoffea_version": "0.9.13",
+  "data": {
+    "n_files": 3,
+    "initial": 9457915,
+    "skim": 6243518,
+    "presel": 327056,
+    "zwindow": 281486,
+    "mll_mean_zwindow": 90.66405434018033
+  },
+  "mc": {
+    "n_files": 3,
+    "initial": 2857158,
+    "skim": 619630,
+    "presel": 314095,
+    "zwindow": 278495,
+    "mll_mean_zwindow": 90.7091802838993,
+    "sum_genweights": 48548794368.0,
+    "variations": [
+      "nominal",
+      "pileupDown",
+      "pileupUp",
+      "sf_mu_idDown",
+      "sf_mu_idUp",
+      "sf_mu_isoDown",
+      "sf_mu_isoUp"
+    ]
+  },
+  "zwindow_fraction": {
+    "data": 0.8606660633041436,
+    "mc": 0.8866110007866749
+  },
+  "condor": {
+    "n_jobs": 2,
+    "n_done": 2,
+    "recreated": 0,
+    "merged_file": "output_merged.coffea"
+  },
+  "futures_condor_agree": true
+}
