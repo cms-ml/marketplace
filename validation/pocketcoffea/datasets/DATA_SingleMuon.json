@@ -1,0 +1,18 @@
+{
+  "DATA_SingleMuon_2016_PostVFP_EraG": {
+    "files": [
+      "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/SingleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/130000/0A4230E2-0C75-604D-890F-A4CE5E5C164E.root",
+      "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/SingleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/130000/A3279183-BDA6-F44C-8EF3-C063BC598B68.root",
+      "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/SingleMuon/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/130000/C760C7A6-E4AB-E447-93BB-1EAD0177DB41.root"
+    ],
+    "metadata": {
+      "sample": "DATA_SingleMuon",
+      "year": "2016_PostVFP",
+      "isMC": "False",
+      "primaryDataset": "SingleMuon",
+      "era": "G",
+      "nevents": 9457915,
+      "size": 0
+    }
+  }
+}

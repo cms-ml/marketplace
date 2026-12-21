@@ -1,0 +1,13 @@
+# PocketCoffea normalises MC to the full 2016_PostVFP luminosity (16977.7 pb-1). The 6 input files correspond
+# to 490.388 pb-1 (brilcalc, validation/nanoaod-skimming): scale MC by 490.388 / 16977.7 and print that luminosity.
+plotting_style:
+  cms_label: "Open Data, Private work"
+  rescale_samples:
+    DYJetsToLL: 0.028884
+  plot_upper_label:
+    by_year:
+      2016_PostVFP: 0.49
+  labels_mc:
+    DYJetsToLL: "DY+jets"
+  colors_mc:
+    DYJetsToLL: "#5790fc"

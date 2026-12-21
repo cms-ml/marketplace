@@ -1,0 +1,5 @@
+HLT_triggers:
+  2016_PostVFP:
+    SingleMuon:
+      - IsoMu24
+      - IsoTkMu24

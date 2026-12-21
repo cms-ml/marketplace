@@ -1,0 +1,11 @@
+# condor@lxplus run options (merged on top of the executor defaults)
+ignore-grid-certificate: true # CMS Open Data on eospublic: no VOMS proxy
+worker-image: /cvmfs/unpacked.cern.ch/gitlab-registry.cern.ch/cms-analysis/general/pocketcoffea:lxplus-el9-latest
+queue: microcentury
+scaleout: 2
+chunksize: 150000
+mem-per-worker: 2GB
+job-name: job
+# lxplus HTCondor refuses log/output/error (and the submit dir) under /eos: keep the small
+# jobs dir on AFS (relative to the validation dir); the .coffea outputs go to EOS (-o).
+jobs-dir: condor_jobs

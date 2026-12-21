@@ -118,6 +118,25 @@ in upstream changes:
    `plugins/cms/VENDORED-LICENSES.md`.
 5. Run `check`, then `bump cms <next version>` so users receive the update.
 
+## Skill synced from PocketCoffea
+
+`plugins/cms/skills/pocketcoffea/` is a copy of the skill maintained in the
+[PocketCoffea](https://github.com/PocketCoffea/PocketCoffea) repository at
+`.claude/skills/pocketcoffea/` (source of truth; it also holds the test
+prompts in `evals/`, which are not copied here). Synced from PocketCoffea
+`main` at `1e711f26`, plus the `condor@lpc` and rerun notes added in
+cms-ml/marketplace#17, which are not upstream yet (record the PocketCoffea
+commit that has them once they are). To bring in upstream changes:
+
+1. In a PocketCoffea clone, list what changed since the recorded commit:
+   `git diff <recorded commit>..origin/main -- .claude/skills/pocketcoffea`.
+2. Copy `SKILL.md` and `references/` (not `evals/`) over this directory, run
+   prettier on them and `check`. Fix anything `check` rejects upstream too,
+   so the two copies stay identical.
+3. Rerun the relevant steps of `validation/pocketcoffea` if the change touches
+   the run, condor or output parts of the skill.
+4. Update the commit recorded above, then `bump cms <next version>`.
+
 ## Subagents
 
 `plugins/<plugin>/agents/<name>.md` with frontmatter `name`, `description`

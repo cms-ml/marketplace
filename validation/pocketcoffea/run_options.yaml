@@ -1,0 +1,2 @@
+# CMS Open Data on eospublic needs no grid proxy
+ignore-grid-certificate: true
