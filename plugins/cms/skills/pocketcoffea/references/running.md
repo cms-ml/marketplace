@@ -15,7 +15,7 @@ Every command has `--help`; trust `--help` over memory when flags differ.
 1. Software environment
 2. Running
 3. Executors and run options
-4. Condor manual jobs (condor@lxplus)
+4. Condor manual jobs (condor@lxplus, condor@lpc)
 5. Output format and reading it
 6. Merging and splitting
 7. Plots
@@ -32,7 +32,15 @@ Every command has `--help`; trust `--help` over memory when flags differ.
   ```
 
   `-B /run/user/$(id -u)` makes the Kerberos cache visible: without it `/eos/user` gives "Permission denied" inside
-  the container. `condor_submit`/`condor_q` work inside the `lxplus-el9` images (tested on lxplus, Dec 2026).
+  the container. `condor_submit`/`condor_q` work inside the `lxplus-el9` images on lxplus (tested Dec 2026).
+  On cmslpc the image ships the lxplus HTCondor config and `condor_q` fails with "Could not fetch schedd mapping
+  data": use the `lpcjobqueue` shell (`docs/running.md`, Fermilab LPC), or add the cmslpc config binds:
+
+  ```bash
+  apptainer shell -B /cvmfs -B /uscms -B /uscms_data -B /eos -B /etc/condor -B /usr/local/bin/cmslpc-local-conf.py \
+      -B /storage/local/data1/condor -B /uscmst1b_scratch \
+      /cvmfs/unpacked.cern.ch/gitlab-registry.cern.ch/cms-analysis/general/pocketcoffea:lxplus-el9-latest
+  ```
 
 - Image flavours: `-latest` = `main` branch; `-stable` = an older release, which can lack features described here
   (e.g. `events_metadata`, the shared `configurator_jobs.pkl` job layout) even when it prints the same version
@@ -97,7 +105,7 @@ xrootd-timeout: 300 # raise if many "Operation expired" errors
 skip-bad-files: false
 ```
 
-## 4. Condor manual jobs (`condor@lxplus`)
+## 4. Condor manual jobs (`condor@lxplus`, `condor@lpc`)
 
 One self-contained HTCondor job per slice of the fileset; no scheduler stays alive. Best for long runs and skims.
 
@@ -108,6 +116,7 @@ One self-contained HTCondor job per slice of the fileset; no scheduler stays ali
   `custom-setup-commands`, `dry-run: true` (prepare without submit).
 - Jobs dir has `configurator_jobs.pkl`, `fileset_job_<i>.json`, `jobs_config.yaml`, `job.sh`, `jobs_all.sub`,
   `logs/`, and status flags `job_<i>.{idle,running,done,failed,timeout}`.
+- The jobs dir is `<jobs-dir or outputdir>/<job-name>` (`job-name` defaults to `job`).
 - **Keep the jobs dir on AFS, not on EOS.** By default it is `<outputdir>/job`; with `-o /eos/...` the condor
   Log/Output/Error files are on EOS and lxplus HTCondor refuses the submission ("EOS Submission is not currently
   supported"). Set `jobs-dir: <AFS path>` in the run options and keep `-o` on EOS for the `.coffea` outputs.
@@ -116,7 +125,8 @@ One self-contained HTCondor job per slice of the fileset; no scheduler stays ali
 - Monitor and resubmit with `check-jobs`:
 
 ```bash
-pocket-coffea check-jobs -j output_dir/job                 # watch
+pocket-coffea check-jobs -j output_dir/job                 # watch (never returns)
+pocket-coffea check-jobs -j output_dir/job --once          # one pass: use this in scripts and agents
 pocket-coffea check-jobs -j output_dir/job -d              # per-job table
 pocket-coffea check-jobs -j output_dir/job --resubmit      # babysit, resubmit failures (queue escalation)
 pocket-coffea check-jobs -j output_dir/job --recreate auto --use-redirector       # one-shot, redirect files
@@ -130,6 +140,22 @@ Resubmission rewrites `fileset_job_<i>.json` in place; it never re-reads the dat
 
 - Merge at the end: `pocket-coffea merge-outputs -jc output_dir/job` (writes `output_dir/output_merged.coffea` by
   default; `-o` sets another name).
+
+### `condor@lpc` (cmslpc)
+
+Read the Fermilab LPC part of `docs/running.md` first (`host-path-prefix`, `worker-image`, `extra-input-files`).
+Tested on cmslpc in Dec 2026 with 2016 Open Data (`-o` on `/eos/uscms`, jobs dir on `/uscms_data`):
+
+- `condor_submit` needs the cmslpc HTCondor config in the container (section 1).
+- The output goes back by `xrdcp` when `-o` is on `/eos/uscms`, otherwise by HTCondor file transfer.
+- Workers cannot write the jobs dir, so the status flags stay `idle` and `check-jobs` does not support
+  `condor@lpc`. Follow the jobs with `condor_q`/`condor_history` and check that each `output_job_<i>.coffea` is
+  non-empty (a zero-length file is the placeholder of a failed job). `merge-outputs -jc` works.
+- PocketCoffea 0.10.0 and older have three `condor@lpc` bugs: `ignore-grid-certificate: true` fails at submit
+  with `AttributeError: ... 'x509_path'`, it is not passed to the jobs (they stop with "VOMS proxy expirend"), and
+  the default `eos-prefix` gives `.../eos/uscms/eos/uscms/...`. On those versions make a proxy
+  (`voms-proxy-init -voms cms -rfc`) instead of `ignore-grid-certificate`, and set
+  `eos-prefix: root://cmseos.fnal.gov/`.
 
 ## 5. Output format
 
@@ -145,6 +171,7 @@ The file (load with `coffea.util.load`) is a dict:
 - MC histograms are already normalized (`genWeight * lumi * XS / sum_genweights`), with the luminosity of the
   full year from the parameters, not of the processed data files.
 - `sum_genweights` is float32: compare two runs (e.g. local vs condor) with a relative tolerance (~1e-6).
+  Single histogram bins can also differ by 1-2 events (values on a bin edge), so compare bins with a small tolerance.
 - The output dir also holds `configurator.pkl`, `parameters_dump.yaml`, `config.json`.
 
 ```python
@@ -203,4 +230,4 @@ One `Datacard` per category, built from `out["variables"][var]`, `out["datasets_
 - XRootD `Operation expired` / file open errors: raise `xrootd-timeout`, use `--recreate ... --use-redirector` or
   `--blocklist-sites`, or `skip-bad-files` (with care: cutflow and sumw lose those events).
 - Wrong year/xsec when datasets share files: custom code reads `self.events.metadata`; use `self.events_metadata`.
-- Condor job logs: `jobs_dir/logs/job_<i>.out`; held jobs: `condor_q -hold`.
+- Condor job logs: `jobs_dir/logs/job_<ClusterId>.<i>.out`; held jobs: `condor_q -hold`.

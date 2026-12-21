@@ -8,7 +8,7 @@ description: >-
   a Cut function, a WeightWrapper/WeightLambda weight or a Calibrator, or
   changing the PocketCoffea framework itself. Also when running or
   post-processing with pocket-coffea run / runner, executors such as
-  condor@lxplus or dask@lxplus, check-jobs, merge-outputs, make-plots,
+  condor@lxplus, condor@lpc or dask@lxplus, check-jobs, merge-outputs, make-plots,
   hadd-skimmed-files or the Combine datacard tools, when reading .coffea
   outputs, or when a PocketCoffea run fails: a collection is missing in skim
   cuts, "variation not available", workers cannot import a local module,
@@ -31,7 +31,8 @@ is declared, not coded. Kinematics are in GeV (NanoAOD).
 Checked against the PocketCoffea source at version 0.9.13 (git `e1d4b551`, Dec 2026): the API names, options and CLI
 flags in this skill and its references were compared with the code. The local, `futures` and `condor@lxplus` workflow
 (run, `check-jobs`, `merge-outputs -jc`, `make-plots`) was run end to end on lxplus with the `lxplus-el9-latest`
-image on 2016 CMS Open Data (`validation/pocketcoffea` in the marketplace repository).
+image on 2016 CMS Open Data (`validation/pocketcoffea` in the marketplace repository). `condor@lpc` was run on
+cmslpc with the same analysis (Dec 2026); see the LPC notes in [references/running.md](references/running.md).
 
 Inside a PocketCoffea clone, the docs are in `docs/*.md`, working example configs in `tests/test_full_configs/*/`
 (they run in CI, so they match the current API), and framework-internal notes in its `CLAUDE.md`. Read the matching
@@ -142,6 +143,10 @@ code. When you change a config, say which pipeline step each change affects.
   `variations[...]["bysample"]` raises a `KeyError`. Data-driven weights with Up/Down (fake factors, transfer
   factors) need extra work for data templates: one data subsample per shift (`passthrough` cut) with a ratio weight
   `FF_shift/FF_nominal` in its `bysample` block, as in `tests/test_full_configs/test_custom_weights/config_weights_data_subsamples.py`.
+- **Muon scale factors must match the muon selection.** The default `sf_mu_iso` is the Loose isolation WP
+  (`NUM_LooseRelIso_DEN_TightIDandIPCut`) for every year. With a tight cut (`pfRelIso04_all < 0.15`) in
+  `object_preselection.Muon`, set `lepton_scale_factors.muon_sf.sf_name.<year>.iso` to the Tight WP
+  (`NUM_TightRelIso_DEN_TightIDandIPCut`); nothing warns about the mismatch. Same for `id` and `trigger`.
 - **Custom weights are MC-only by default** (`isMC_only = True`); set `False` to apply them to data.
 - **Workers cannot import a local module** (cut, workflow or weight file): register it with
   `cloudpickle.register_pickle_by_value(module)` in the config. Build paths from `localdir`: the config is pickled
@@ -156,13 +161,14 @@ code. When you change a config, say which pipeline step each change affects.
   `output_job_*.coffea` once (`merge-outputs -jc <jobs_dir>` writes `output_merged.coffea`).
 - **"VOMS proxy expirend or non-existing"** (sic): every run needs a proxy unless the run options set
   `ignore-grid-certificate: true` (Open Data, local files).
-- **"EOS Submission is not currently supported"** from `condor@lxplus`: the jobs dir defaults to `<outputdir>/job`;
+- **"EOS Submission is not currently supported"** from `condor@lxplus`: the jobs dir defaults to `<outputdir>/<job-name>` (`job`);
   set `jobs-dir` to an AFS path and keep `-o` on EOS. The jobs dir holds a Kerberos cache `<user>.cc`: never commit it.
 - **Use the `-latest` image and the same `worker-image`.** `-stable` is older code (no `events_metadata`, old job
   layout) even with the same version number; the default `worker-image` is `-latest`.
 - **`/eos/user` "Permission denied" in the container**: add `-B /run/user/$(id -u)` (Kerberos cache) to `apptainer`.
 - **`--process-separately` and `--resubmit-failed` are ignored by `condor@*` executors.** Resubmit with
   `pocket-coffea check-jobs -j <jobs_dir> --recreate auto` (there is no `run --recreate-jobs`).
+- **`check-jobs` without `--once` never returns** (it keeps watching). In scripts and agents use `--once`.
 
 ## Reference Files
 
