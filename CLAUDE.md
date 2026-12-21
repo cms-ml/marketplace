@@ -124,9 +124,9 @@ in upstream changes:
 [PocketCoffea](https://github.com/PocketCoffea/PocketCoffea) repository at
 `.claude/skills/pocketcoffea/` (source of truth; it also holds the test
 prompts in `evals/`, which are not copied here). Synced from PocketCoffea
-`main` at `1e711f26`, plus the `condor@lpc` and rerun notes from branch
-`fix/condor-lpc-open-data` (replace with its merge commit on `main` once
-merged). To bring in upstream changes:
+`main` at `1e711f26`, plus the `condor@lpc` and rerun notes added in
+cms-ml/marketplace#17, which are not upstream yet (record the PocketCoffea
+commit that has them once they are). To bring in upstream changes:
 
 1. In a PocketCoffea clone, list what changed since the recorded commit:
    `git diff <recorded commit>..origin/main -- .claude/skills/pocketcoffea`.
