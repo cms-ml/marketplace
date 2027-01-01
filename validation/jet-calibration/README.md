@@ -33,6 +33,7 @@ Of 51 bins (tagger, working point, pT): 40 SFs, 7 lower limits at 95% CL, 4 not 
 
 - **Closure** on simulation: 39 bins pass, 11 pass with a small bias that is added to the error, 1 fails (W 5p0 at 200–300 GeV, not quoted).
 - **Validator:** repeated all 51 fits exactly and found no quoted SF in disagreement with CMS. Most tests are not precise. The W 1p0 SFs are low in all three pT bins, which is not explained.
+  The level of agreement in every bin and a summary of the review are in [run3/cms-agreement/](run3/cms-agreement/README.md).
 
 ## Known problems of these results
 
@@ -45,7 +46,7 @@ After run3 the validator's seven corrections were made in the skills: one crash 
 
 ## Not in this directory
 
-- **The comparison with the official SFs.** The correction repositories of BTV and JME need a CERN login. With access, `CMS_COMPARISON_PROMPT.md` or the option `--official` of the scripts reproduces it.
+- **The official SF values and the full comparison.** The correction repositories of BTV and JME need a CERN login. With access, `CMS_COMPARISON_PROMPT.md` or the option `--official` of the scripts reproduces it.
 - The first two runs, which are superseded. Both prompts mention them.
 - Skims and caches (`work/`, about 19 GB).
 
