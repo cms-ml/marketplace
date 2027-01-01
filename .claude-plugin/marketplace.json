@@ -105,6 +105,22 @@
         "Hatch",
         "pyproject"
       ]
+    },
+    {
+      "name": "jet-calibration",
+      "description": "Jet tagging scale factors for CMS analyses: a shared pass/fail template fit with closure tests, merged W and top tagging (AK8) and b tagging (AK4) from semileptonic ttbar, with comparison to the official BTV and JME corrections.",
+      "version": "0.1.0",
+      "source": "./plugins/jet-calibration",
+      "keywords": [
+        "CMS",
+        "scale factor",
+        "b tagging",
+        "W tagging",
+        "top tagging",
+        "ParticleNet",
+        "DeepJet",
+        "calibration"
+      ]
     }
   ]
 }
