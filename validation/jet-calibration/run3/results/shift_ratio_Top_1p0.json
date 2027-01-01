@@ -1,0 +1,98 @@
+{
+ "kind": "same",
+ "files": [
+  "results/data_Top_1p0.json",
+  "results/r005_Top_1p0.json",
+  "results/r040_Top_1p0.json"
+ ],
+ "bins": [
+  {
+   "pt": [
+    300,
+    400
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided, one-sided"
+    },
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided, one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 2
+  },
+  {
+   "pt": [
+    400,
+    480
+   ],
+   "variations": [
+    {
+     "shift": 0.005686721975126874,
+     "sigma": 0.0,
+     "term": 0.005686721975126874,
+     "note": ""
+    },
+    {
+     "shift": -0.002113658297333787,
+     "sigma": 0.0,
+     "term": 0.002113658297333787,
+     "note": ""
+    }
+   ],
+   "term": 0.005686721975126874,
+   "untested": 0
+  },
+  {
+   "pt": [
+    480,
+    600
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided, one-sided"
+    },
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided, one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 2
+  },
+  {
+   "pt": [
+    600,
+    1200
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided, one-sided"
+    },
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided, one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 2
+  }
+ ]
+}

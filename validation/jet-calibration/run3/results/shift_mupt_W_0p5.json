@@ -1,0 +1,57 @@
+{
+ "kind": "nested",
+ "files": [
+  "results/data_W_0p5.json",
+  "results/mu30_W_0p5.json"
+ ],
+ "bins": [
+  {
+   "pt": [
+    200,
+    300
+   ],
+   "variations": [
+    {
+     "shift": -0.02662566317866255,
+     "sigma": 0.02866738502277666,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    300,
+    400
+   ],
+   "variations": [
+    {
+     "shift": 0.006158821810394177,
+     "sigma": 0.018043810550426257,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    400,
+    800
+   ],
+   "variations": [
+    {
+     "shift": 0.009525421529025468,
+     "sigma": 0.03004937845224479,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "kind": "nested",
+ "files": [
+  "results/data_Top_0p5.json",
+  "results/mrange_Top_0p5.json"
+ ],
+ "bins": [
+  {
+   "pt": [
+    300,
+    400
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided, one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 1
+  },
+  {
+   "pt": [
+    400,
+    480
+   ],
+   "variations": [
+    {
+     "shift": -0.02267034532301604,
+     "sigma": 0.01421569602138877,
+     "term": 0.017659517085477357,
+     "note": ""
+    }
+   ],
+   "term": 0.017659517085477357,
+   "untested": 0
+  },
+  {
+   "pt": [
+    480,
+    600
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided, one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 1
+  },
+  {
+   "pt": [
+    600,
+    1200
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 1
+  }
+ ]
+}

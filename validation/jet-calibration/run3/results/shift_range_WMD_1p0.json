@@ -1,0 +1,57 @@
+{
+ "kind": "nested",
+ "files": [
+  "results/data_WMD_1p0.json",
+  "results/mrange_WMD_1p0.json"
+ ],
+ "bins": [
+  {
+   "pt": [
+    200,
+    300
+   ],
+   "variations": [
+    {
+     "shift": -0.006272831077032803,
+     "sigma": 0.021715898328880396,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    300,
+    400
+   ],
+   "variations": [
+    {
+     "shift": -0.0019373302075941234,
+     "sigma": 0.015186390380000461,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    400,
+    800
+   ],
+   "variations": [
+    {
+     "shift": -0.005320065284488584,
+     "sigma": 0.008021874134727283,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  }
+ ]
+}

@@ -22,7 +22,7 @@ repos:
     rev: v2.4.1
     hooks:
       - id: codespell
-        args: ["-L", "hist,gaus,te,nd,iff,ans,fo,ot"]
+        args: ["-L", "hist,gaus,te,nd,iff,ans,fo,ot,fpt,clos"]
         exclude: ^validation/.+/cms-comparison/ref/ # downloaded reference records (HEPData, arXiv) stay as published
 
   - repo: local

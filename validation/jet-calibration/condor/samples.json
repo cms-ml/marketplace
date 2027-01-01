@@ -1,0 +1,174 @@
+{
+  "data_G": {
+    "path": "Run2016G/SingleMuon/NANOAOD"
+  },
+  "data_H": {
+    "path": "Run2016H/SingleMuon/NANOAOD"
+  },
+  "tt_semilep": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8",
+    "xsec_pb": 365.4,
+    "xsec_source": "831.76 pb (NNLO+NNLL, mt 172.5) x 2 BR(lnu) BR(had)"
+  },
+  "tt_dilep": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8",
+    "xsec_pb": 88.288,
+    "xsec_source": "831.76 pb x BR(lnu)^2"
+  },
+  "tW_top": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/ST_tW_top_5f_NoFullyHadronicDecays_TuneCP5_13TeV-powheg-pythia8",
+    "xsec_pb": 19.555,
+    "xsec_source": "71.7/2 pb (approx. NNLO) x (1 - BR(had)^2)"
+  },
+  "tW_antitop": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/ST_tW_antitop_5f_NoFullyHadronicDecays_TuneCP5_13TeV-powheg-pythia8",
+    "xsec_pb": 19.555,
+    "xsec_source": "71.7/2 pb (approx. NNLO) x (1 - BR(had)^2)"
+  },
+  "st_t_top": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/ST_t-channel_top_4f_InclusiveDecays_TuneCP5_13TeV-powheg-madspin-pythia8",
+    "xsec_pb": 136.02,
+    "xsec_source": "NLO"
+  },
+  "st_t_antitop": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/ST_t-channel_antitop_4f_InclusiveDecays_TuneCP5_13TeV-powheg-madspin-pythia8",
+    "xsec_pb": 80.95,
+    "xsec_source": "NLO"
+  },
+  "st_s": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/ST_s-channel_4f_leptonDecays_TuneCP5_13TeV-amcatnlo-pythia8",
+    "xsec_pb": 3.3623,
+    "xsec_source": "10.32 pb (NLO) x BR(lnu)"
+  },
+  "wjets_incl": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 61527.0,
+    "xsec_source": "Open Data record 69746 (5.411e+04 pb) x k = 1.137 (NNLO/LO of the inclusive sample)",
+    "lhe_ht_max": 70
+  },
+  "dy_m50": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/DYJetsToLL_M-50_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 6077.2,
+    "xsec_source": "Open Data record 35670 (5.396e+03 pb) x k = 1.126 (NNLO/LO of the inclusive sample)"
+  },
+  "qcd_mu15": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/QCD_Pt-20_MuEnrichedPt15_TuneCP5_13TeV-pythia8",
+    "xsec_pb": 238900.0,
+    "xsec_source": "Open Data record 63179 (2.389e+05 pb)",
+    "use": false,
+    "note": "6 to 10 selected events with weights of 300 to 800: unusable as a template, replaced by qcdmu_*"
+  },
+  "w1jets": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/W1JetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 10136.0,
+    "xsec_source": "Open Data record 69544 (8.914e+03 pb) x k = 1.137 (NNLO/LO of the inclusive sample)",
+    "use": false,
+    "note": "overlaps wjets_incl + wjets_ht*; for the W+c measurement only"
+  },
+  "w2jets": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/W2JetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 3216.8,
+    "xsec_source": "Open Data record 69546 (2.829e+03 pb) x k = 1.137 (NNLO/LO of the inclusive sample)",
+    "use": false,
+    "note": "overlaps wjets_incl + wjets_ht*; for the W+c measurement only"
+  },
+  "w3jets": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/W3JetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 936.15,
+    "xsec_source": "Open Data record 69548 (8.233e+02 pb) x k = 1.137 (NNLO/LO of the inclusive sample)",
+    "use": false,
+    "note": "overlaps wjets_incl + wjets_ht*; for the W+c measurement only"
+  },
+  "w4jets": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/W4JetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 441.41,
+    "xsec_source": "Open Data record 69550 (3.882e+02 pb) x k = 1.137 (NNLO/LO of the inclusive sample)",
+    "use": false,
+    "note": "overlaps wjets_incl + wjets_ht*; for the W+c measurement only"
+  },
+  "wjets_ht70": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_HT-70To100_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 1442.9,
+    "xsec_source": "Open Data record 69732 (1.269e+03 pb) x k = 1.137 (NNLO/LO of the inclusive sample)"
+  },
+  "wjets_ht100": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_HT-100To200_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 1425.9,
+    "xsec_source": "Open Data record 69720 (1.254e+03 pb) x k = 1.137 (NNLO/LO of the inclusive sample)"
+  },
+  "wjets_ht200": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_HT-200To400_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 382.51,
+    "xsec_source": "Open Data record 69724 (3.364e+02 pb) x k = 1.137 (NNLO/LO of the inclusive sample)"
+  },
+  "wjets_ht400": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_HT-400To600_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 51.407,
+    "xsec_source": "Open Data record 69728 (4.521e+01 pb) x k = 1.137 (NNLO/LO of the inclusive sample)"
+  },
+  "wjets_ht600": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_HT-600To800_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 12.485,
+    "xsec_source": "Open Data record 69730 (1.098e+01 pb) x k = 1.137 (NNLO/LO of the inclusive sample)"
+  },
+  "wjets_ht800": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_HT-800To1200_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 5.6023,
+    "xsec_source": "Open Data record 69734 (4.927e+00 pb) x k = 1.137 (NNLO/LO of the inclusive sample)"
+  },
+  "wjets_ht1200": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_HT-1200To2500_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 1.3156,
+    "xsec_source": "Open Data record 69722 (1.157e+00 pb) x k = 1.137 (NNLO/LO of the inclusive sample)"
+  },
+  "wjets_ht2500": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_HT-2500ToInf_TuneCP5_13TeV-madgraphMLM-pythia8",
+    "xsec_pb": 0.029837,
+    "xsec_source": "Open Data record 69726 (2.624e-02 pb) x k = 1.137 (NNLO/LO of the inclusive sample)"
+  },
+  "qcdmu_50": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/QCD_Pt-50To80_MuEnrichedPt5_TuneCP5_13TeV-pythia8",
+    "xsec_pb": 377800.0,
+    "xsec_source": "Open Data record 63221 (3.778e+05 pb after the muon filter)"
+  },
+  "qcdmu_80": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/QCD_Pt-80To120_MuEnrichedPt5_TuneCP5_13TeV-pythia8",
+    "xsec_pb": 88970.0,
+    "xsec_source": "Open Data record 63237 (8.897e+04 pb after the muon filter)"
+  },
+  "qcdmu_120": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/QCD_Pt-120To170_MuEnrichedPt5_TuneCP5_13TeV-pythia8",
+    "xsec_pb": 21180.0,
+    "xsec_source": "Open Data record 63153 (2.118e+04 pb after the muon filter)"
+  },
+  "qcdmu_170": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/QCD_Pt-170To300_MuEnrichedPt5_TuneCP5_13TeV-pythia8",
+    "xsec_pb": 7011.0,
+    "xsec_source": "Open Data record 63173 (7.011e+03 pb after the muon filter)"
+  },
+  "qcdmu_300": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/QCD_Pt-300To470_MuEnrichedPt5_TuneCP5_13TeV-pythia8",
+    "xsec_pb": 620.3,
+    "xsec_source": "Open Data record 63191 (6.203e+02 pb after the muon filter)"
+  },
+  "qcdmu_470": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/QCD_Pt-470To600_MuEnrichedPt5_TuneCP5_13TeV-pythia8",
+    "xsec_pb": 59.08,
+    "xsec_source": "Open Data record 63215 (5.908e+01 pb after the muon filter)"
+  },
+  "qcdmu_600": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/QCD_Pt-600To800_MuEnrichedPt5_TuneCP5_13TeV-pythia8",
+    "xsec_pb": 18.2,
+    "xsec_source": "Open Data record 63227 (1.820e+01 pb after the muon filter)"
+  },
+  "qcdmu_800": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/QCD_Pt-800To1000_MuEnrichedPt5_TuneCP5_13TeV-pythia8",
+    "xsec_pb": 3.275,
+    "xsec_source": "Open Data record 63231 (3.275e+00 pb after the muon filter)"
+  },
+  "qcdmu_1000": {
+    "path": "mc/RunIISummer20UL16NanoAODv9/QCD_Pt-1000_MuEnrichedPt5_TuneCP5_13TeV-pythia8",
+    "xsec_pb": 1.079,
+    "xsec_source": "Open Data record 63145 (1.079e+00 pb after the muon filter)"
+  }
+}

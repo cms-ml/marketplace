@@ -1,0 +1,9 @@
+work/
+__pycache__/
+condor/logs/
+condor/jobs_one.txt
+condor/jobs_resubmit.txt
+# Not published: superseded runs, and the comparison with official scale factors (the W/top and b correction repositories need a CERN login)
+run1/
+run2/
+run3/cms-comparison/

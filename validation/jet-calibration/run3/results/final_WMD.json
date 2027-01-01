@@ -1,0 +1,208 @@
+{
+ "tagger": "WMD",
+ "era": null,
+ "files": [
+  "results/data_WMD_2p5.json",
+  "results/data_WMD_1p0.json",
+  "results/data_WMD_0p5.json"
+ ],
+ "closures": [
+  "results/closure_WMD_2p5.json",
+  "results/closure_WMD_1p0.json",
+  "results/closure_WMD_0p5.json"
+ ],
+ "bins": [
+  {
+   "wp": "2p5",
+   "pt": [
+    200,
+    300
+   ],
+   "status": "ok",
+   "pvalue": 0.6859617945195259,
+   "sf": 0.9064694190327677,
+   "err": 0.03237792739806833,
+   "err_stat": 0.031038124835829246,
+   "err_total": 0.03246898557521764,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "pass",
+   "method_used": -0.002429988001844352,
+   "range_shift": null,
+   "flags": []
+  },
+  {
+   "wp": "1p0",
+   "pt": [
+    200,
+    300
+   ],
+   "status": "ok",
+   "pvalue": 0.6311702602381928,
+   "sf": 0.8757133465737084,
+   "err": 0.03712817589336981,
+   "err_stat": 0.03494374706853239,
+   "err_total": 0.037809875712892876,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "pass",
+   "method_used": -0.007147395067813145,
+   "range_shift": null,
+   "flags": []
+  },
+  {
+   "wp": "0p5",
+   "pt": [
+    200,
+    300
+   ],
+   "status": "ok",
+   "pvalue": 0.7669329138488961,
+   "sf": 0.858356216473507,
+   "err": 0.04073941103880485,
+   "err_stat": 0.03855207577405103,
+   "err_total": 0.04148076236526405,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "pass",
+   "method_used": -0.0078073064891044375,
+   "range_shift": null,
+   "flags": []
+  },
+  {
+   "wp": "2p5",
+   "pt": [
+    300,
+    400
+   ],
+   "status": "ok",
+   "pvalue": 0.9459151315615454,
+   "sf": 0.9449997308471778,
+   "err": 0.048013527842101555,
+   "err_stat": 0.04538551996711979,
+   "err_total": 0.04826990785454858,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "pass",
+   "method_used": -0.004968415083540179,
+   "range_shift": null,
+   "flags": []
+  },
+  {
+   "wp": "1p0",
+   "pt": [
+    300,
+    400
+   ],
+   "status": "ok",
+   "pvalue": 0.6935815402360517,
+   "sf": 0.8899354774321816,
+   "err": 0.04991391572195031,
+   "err_stat": 0.04676592147809125,
+   "err_total": 0.05025565692550898,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "pass",
+   "method_used": -0.005850817918590545,
+   "range_shift": null,
+   "flags": []
+  },
+  {
+   "wp": "0p5",
+   "pt": [
+    300,
+    400
+   ],
+   "status": "ok",
+   "pvalue": 0.8844286874348611,
+   "sf": 0.8708678749129335,
+   "err": 0.05248177343956417,
+   "err_stat": 0.04915469199446815,
+   "err_total": 0.052631468419961205,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "pass",
+   "method_used": -0.003966727200051756,
+   "range_shift": null,
+   "flags": []
+  },
+  {
+   "wp": "2p5",
+   "pt": [
+    400,
+    800
+   ],
+   "status": "ok",
+   "pvalue": 0.9979847235250341,
+   "sf": 0.9813323108705272,
+   "err": 0.09220476748355821,
+   "err_stat": 0.08289036152685945,
+   "err_total": 0.09372356508138725,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "biased",
+   "method_used": 0.016804389452401924,
+   "range_shift": null,
+   "flags": [
+    "closure bias",
+    "bias used as method shift"
+   ]
+  },
+  {
+   "wp": "1p0",
+   "pt": [
+    400,
+    800
+   ],
+   "status": "ok",
+   "pvalue": 0.9915528747671587,
+   "sf": 0.91058385743112,
+   "err": 0.08765013578200287,
+   "err_stat": 0.08021874134727283,
+   "err_total": 0.08767295428147517,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "pass",
+   "method_used": 0.002000152453713433,
+   "range_shift": null,
+   "flags": []
+  },
+  {
+   "wp": "0p5",
+   "pt": [
+    400,
+    800
+   ],
+   "status": "ok",
+   "pvalue": 0.9979252962850079,
+   "sf": 0.8555356488103858,
+   "err": 0.08938842737095531,
+   "err_stat": 0.0827072800217615,
+   "err_total": 0.08963479800199961,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "pass",
+   "method_used": -0.006641239719112679,
+   "range_shift": null,
+   "flags": []
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "kind": "era",
+ "files": [
+  "results/eraG_Top_0p1.json",
+  "results/eraH_Top_0p1.json"
+ ],
+ "bins": [
+  {
+   "pt": [
+    300,
+    400
+   ],
+   "variations": [
+    {
+     "shift": 0.09852875660918364,
+     "sigma": 0.09011746191621416,
+     "term": 0.039834142851722563,
+     "note": ""
+    }
+   ],
+   "term": 0.039834142851722563,
+   "untested": 0
+  },
+  {
+   "pt": [
+    400,
+    480
+   ],
+   "variations": [
+    {
+     "shift": -0.07534844085185421,
+     "sigma": 0.05241636584068207,
+     "term": 0.05412866274776379,
+     "note": ""
+    }
+   ],
+   "term": 0.05412866274776379,
+   "untested": 0
+  },
+  {
+   "pt": [
+    480,
+    600
+   ],
+   "variations": [
+    {
+     "shift": 0.016016154089903756,
+     "sigma": 0.04847031073484671,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    600,
+    1200
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 1
+  }
+ ]
+}
