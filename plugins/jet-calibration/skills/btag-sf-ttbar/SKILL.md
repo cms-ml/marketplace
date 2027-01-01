@@ -54,7 +54,7 @@ No flag is no proof: with 30% more light jets in the pseudo-data it was silent a
 `--official` adds the `deepJet_comb` value of each bin; use it only after your own result is final.
 
 Systematics in the fit: pileup, muon SF, prefiring, ISR, FSR, QCD scales, top pT, jet energy scale and resolution (selection and assignment are redone). Added by the script to `err_total`: `method_shift` and `range_shift`, the shift when the λ overflow bin is left out. To be varied by hand:
-`--ratio-prior` (0.1, 0.4), the λ binning (`--lbins 7`; `--lbins N MAX --no-overflow` changes the range), the run era (`--era G`, `H`), the tag working point, 4 jets only, the W-jet veto, and the
+`--ratio-prior` (0.05, 0.4), the λ binning (`--lbins 7`; `--lbins N MAX --no-overflow` changes the range), the run era (`--era G`, `H`), the tag working point, 4 jets only, the W-jet veto, and the
 tt̄ generator if a second sample is used. Turn the shifts into uncertainties with `combine_shifts.py` (`jet-tagging-sf`, pattern 5).
 
 ## Gotchas
@@ -64,10 +64,14 @@ tt̄ generator if a second sample is used. Turn the shifts into uncertainties wi
   DeepJet M raises this to 60–64%.
 - **Low-pT QCD cannot be a template.** After the tag, QCD_Pt-50To80, 80To120 and 120To170 have about 20 simulated events for a yield of about 1190 (1.6% of the sample) and moved
   SF_b by up to 0.14. They are left out. Putting that yield back with a smooth shape (30% of it in passing probes) shifts the M SF by +0.039 (30 to 50 GeV), +0.020 (50 to 70 GeV),
-  at most +0.014 up to 300 GeV and −0.024 above: quote the shift as an uncertainty, or estimate QCD from non-isolated muons.
+  at most +0.014 up to 300 GeV and −0.024 above: quote the shift as an uncertainty, or estimate QCD from non-isolated muons. The tool is `validation/jet-calibration/inject_qcd.py`
+  of the marketplace repository; check how many halves gave a usable fit.
+- **Without that QCD the SFs below 70 GeV are biased high.** With it in the light template, the M SF in 2016G+H data fell from 1.051 to 1.008 (30 to 50 GeV) and from 1.023 to 1.000 (50 to 70 GeV), and light/b from 1.20 to 1.11
+  and 1.19 to 1.11. A symmetric error hides this sign, so state it. The fit absorbs QCD as light jets, so this term overlaps with the non-b yield term: take the larger, do not add both.
 - **The last λ bin is the least reliable one.** It collects all events with λ > 13, mostly wrong assignments, and data show that the simulation does not describe it well. The fit without it gives
   `range_shift`, which enters `err_total` in full. In closures with eight halves
   it was at most 0.007 (21 bins, both modes) and compatible with zero. With a light yield wrong by 30% it reached 0.011 below 300 GeV, so it overlaps partly with the yield stress below.
+  In the 2016G+H data it was larger: up to +0.040 (L, 30 to 50 GeV) and −0.054 (M, 300 to 600 GeV).
 - **The non-b yield is not constrained by data here**, only by the 20% prior on the simulated ratio. The published CMS method adds missing pT to the fit for this purpose; the script does not.
 - **λ separates b and non-b probes only weakly**, so freely floating yields trade against SF_b. The ratio constraint reduced the combined closure error by a fifth; vary it.
 - **A wrong light yield biases SF_b.** With the light yield of the pseudo-data times 1.3 or 0.7 and the 20% prior, on the same events, the shifts were:

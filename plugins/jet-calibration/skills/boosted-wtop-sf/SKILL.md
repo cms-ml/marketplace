@@ -113,6 +113,10 @@ uncertainties with `combine_shifts.py` (`jet-tagging-sf`, pattern 5): ratio prio
 - **Nominal ParticleNet scores depend on the jet mass**, so the passing background peaks under the signal. Take the background shape from simulation separately
   in pass and fail; never extrapolate it from fail to pass.
 - **Low statistics give SFs at the limit.** With 2.5 /fb, the closures gave 0.87 ± 0.06 (W) and 0.85 ± 0.07 (top) for an injected 0.90, and 3 of 14 bins were unusable.
+- **Near ε_data = 1 the variations cannot be tested.** In the 2016G+H data Top 0p5 at 600 to 1200 GeV had an SF, but its mass range, muon pT and run era fits were all one-sided, so its total error was
+  little more than the fit error. Do not quote such a bin (`jet-tagging-sf`, pattern 5).
+- **The truth definition of the official SFs was not verified.** Here a jet is merged if the quarks are within ΔR < 0.8. A difference from the official SF can come from this definition, the
+  mass range or the bound at ε_data = 1, and only one tt̄ generator was used.
 - **Reads from eospublic time out** (`Operation expired`), and a job that hides it writes too few jets. `qcd_jets.py` retries and fails loudly.
 
 ## Reference Files

@@ -300,7 +300,11 @@ def fit(data_pass, data_fail, procs, systs=()):
         if top - best[i] >= 0.5 * err[i] and dq >= 0.25: continue
         low = {}
         for n, q in (("lower68", Q68), ("lower95", Q95)):
-            g = lambda v: scan(i, v) - chi2 - q
+            seen = {}                    # a repeated scan starts elsewhere and can return another value: keep each one, so that the bracket of brentq stays valid
+
+            def g(v):
+                if v not in seen: seen[v] = scan(i, v) - chi2 - q
+                return seen[v]
             lo = best[i]; step = 0.02
             while lo > 0 and g(lo) < 0: lo = max(lo - step, 0.0); step *= 1.6
             low[n] = 0.0 if lo <= 0 else float(brentq(g, lo, best[i], xtol=1e-3)) if g(best[i]) < 0 else float(lo)

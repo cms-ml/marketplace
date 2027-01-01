@@ -106,7 +106,7 @@ They are fits to the same events, so one bad fit says that the simulation does n
 python3 <skill>/scripts/judge_bins.py --out final_W.json --closure c_5p0.json c_1p0.json c_0p5.json -- w_5p0.json w_1p0.json w_0p5.json     # one tagger, all its working points
 ```
 
-It also applies the closure verdicts, and prints and writes the final table.
+It also applies the closure verdicts, and prints and writes the final table. A `poor-fit` flag is shown only on the working point that has it: mention it for the others too.
 
 ### 5. Turn variations into uncertainties
 
@@ -123,7 +123,11 @@ python3 <skill>/scripts/combine_shifts.py era g.json h.json --out era.json      
 ```
 
 - Two estimates of the same effect: take the larger, do not add both. Do not add a term that is already in `err_total` (`method_shift`, `range_shift`).
-- **Never use a one-sided or bad fit in a significance test.** The tool then gives `null` = not tested. Say so; it is not zero.
+- **Never use a one-sided or bad fit in a significance test.** The tool then gives `null` = not tested, which is not zero: a total without that term is too small. If a variation other than the run era is
+  untested, do not quote the SF. If only the run era is untested, quote it and say so.
+- The `nested` formula assumes that the varied fit uses the same information. Where both fits are about equally precise its s is too small (muon pT > 30 against 55, above 400 GeV: 0.008 to 0.033, against 0.045 to 0.063 from
+  60 paired toys), so the term is too large. Use toys if it matters.
+- `method_shift` enters as a symmetric error, although the bias has a known sign. State the sign with the result.
 - `--era` takes the data and luminosity of one era (G 7.653, H 8.740 /fb). The pileup weights stay those of the full period, so part of a G/H difference can be pileup.
 
 ### 6. Compare with the official SF
@@ -174,7 +178,8 @@ it is rebuilt when the skims, the options or the scripts change.
   weight above 20 and the scripts print `DROPPED_YIELD`. Test the effect: put the dropped yield back into the pseudo-data only, with a smooth shape.
 - **Minuit says "not converged" but the value and χ² are fine.** Nuisances with separate linear up and down slopes have a kink at 0, which is where a closure
   fit ends up. `sf_fit` uses the smooth Combine polynomial inside ±1σ; 2 of 14 b fits were flagged before the change and 2 of 816 closure
-  fits after it. By the closure rule such a half still fails its bin.
+  fits after it. If all starts reach the same χ², `sf_fit` now restarts such a fit at its minimum with small steps and accepts it only if χ² moves by less than 0.01; both
+  then converged. A fit that stays flagged still fails its bin.
 - **Free yields hide the SF.** With every μ_p floating, half of the W bins ended at a limit. Classes from the same process (W and top in tt̄) should be
   tied by a ratio with an uncertainty (`rel=`, 20% used here). It is a modelling assumption: vary it and quote the change.
 - **SF at its upper limit means ε_data = 1**, not a large SF, and the error minuit gives there is meaningless. Quote the one-sided limit, or merge bins.
@@ -182,6 +187,9 @@ it is rebuilt when the skims, the options or the scripts change.
   floating flavour and keeps the shape change; report the ε_MC shift separately.
 - **Cross sections of decay-filtered tt̄ and tW.** The Open Data records of `TTToSemiLeptonic` and `TTTo2L2Nu` both quote 687 pb, the total before
   the decay is chosen. Use total × branching fraction (365.4 and 88.3 pb).
+
+- **`ValueError: f(a) and f(b) must have different signs`** from the limit scan means an old `sf_fit.py`. Repeating a scan point from another start gave another value (1 of 80 toys of a one-sided
+  top bin). Scan values are now kept.
 
 ## Reference Files
 
