@@ -1,0 +1,57 @@
+{
+ "kind": "era",
+ "files": [
+  "results/eraG_WMD_1p0.json",
+  "results/eraH_WMD_1p0.json"
+ ],
+ "bins": [
+  {
+   "pt": [
+    200,
+    300
+   ],
+   "variations": [
+    {
+     "shift": -0.02610843222801945,
+     "sigma": 0.03625261428389432,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    300,
+    400
+   ],
+   "variations": [
+    {
+     "shift": -0.03725186899746835,
+     "sigma": 0.04587743590008429,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    400,
+    800
+   ],
+   "variations": [
+    {
+     "shift": 0.01543485545958273,
+     "sigma": 0.07845563032093508,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  }
+ ]
+}

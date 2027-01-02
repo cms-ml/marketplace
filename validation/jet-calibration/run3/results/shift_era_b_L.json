@@ -1,0 +1,121 @@
+{
+ "kind": "era",
+ "files": [
+  "results/eraG_b_L.json",
+  "results/eraH_b_L.json"
+ ],
+ "bins": [
+  {
+   "pt": [
+    30,
+    50
+   ],
+   "variations": [
+    {
+     "shift": -0.026981237920893797,
+     "sigma": 0.02754084715664344,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    50,
+    70
+   ],
+   "variations": [
+    {
+     "shift": -0.01889763483981699,
+     "sigma": 0.01852976574739302,
+     "term": 0.0037105772981849273,
+     "note": ""
+    }
+   ],
+   "term": 0.0037105772981849273,
+   "untested": 0
+  },
+  {
+   "pt": [
+    70,
+    100
+   ],
+   "variations": [
+    {
+     "shift": -0.003296283221147056,
+     "sigma": 0.011079380149545659,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    100,
+    140
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: bad-fit"
+    }
+   ],
+   "term": null,
+   "untested": 1
+  },
+  {
+   "pt": [
+    140,
+    200
+   ],
+   "variations": [
+    {
+     "shift": -0.0025015422796758058,
+     "sigma": 0.010838123580391759,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    200,
+    300
+   ],
+   "variations": [
+    {
+     "shift": -0.0045032920809571775,
+     "sigma": 0.01791292615083687,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    300,
+    600
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 1
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "kind": "nested",
+ "files": [
+  "results/data_Top_0p5.json",
+  "results/mu30_Top_0p5.json"
+ ],
+ "bins": [
+  {
+   "pt": [
+    300,
+    400
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided, one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 1
+  },
+  {
+   "pt": [
+    400,
+    480
+   ],
+   "variations": [
+    {
+     "shift": -0.006062658953579492,
+     "sigma": 0.02106588173978993,
+     "term": 0.0,
+     "note": ""
+    }
+   ],
+   "term": 0.0,
+   "untested": 0
+  },
+  {
+   "pt": [
+    480,
+    600
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided, one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 1
+  },
+  {
+   "pt": [
+    600,
+    1200
+   ],
+   "variations": [
+    {
+     "shift": null,
+     "sigma": null,
+     "term": null,
+     "note": "not tested: one-sided"
+    }
+   ],
+   "term": null,
+   "untested": 1
+  }
+ ]
+}

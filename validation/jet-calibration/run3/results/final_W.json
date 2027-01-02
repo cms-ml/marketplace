@@ -1,0 +1,219 @@
+{
+ "tagger": "W",
+ "era": null,
+ "files": [
+  "results/data_W_5p0.json",
+  "results/data_W_1p0.json",
+  "results/data_W_0p5.json"
+ ],
+ "closures": [
+  "results/closure_W_5p0.json",
+  "results/closure_W_1p0.json",
+  "results/closure_W_0p5.json"
+ ],
+ "bins": [
+  {
+   "wp": "5p0",
+   "pt": [
+    200,
+    300
+   ],
+   "status": "one-sided",
+   "pvalue": 0.13277557649255503,
+   "sf": null,
+   "err": null,
+   "err_stat": null,
+   "err_total": null,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "none",
+   "reason": "closure failed",
+   "closure": "fail",
+   "method_used": 0.0012950593063769666,
+   "range_shift": null,
+   "flags": []
+  },
+  {
+   "wp": "1p0",
+   "pt": [
+    200,
+    300
+   ],
+   "status": "ok",
+   "pvalue": 0.399334420181802,
+   "sf": 0.991522085062155,
+   "err": 0.057401605588696114,
+   "err_stat": 0.052677863143773374,
+   "err_total": 0.06672720027370048,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "biased",
+   "method_used": 0.03402315288456238,
+   "range_shift": null,
+   "flags": [
+    "closure bias",
+    "bias used as method shift"
+   ]
+  },
+  {
+   "wp": "0p5",
+   "pt": [
+    200,
+    300
+   ],
+   "status": "ok",
+   "pvalue": 0.49239521938211095,
+   "sf": 0.8958843780663269,
+   "err": 0.05066996152848724,
+   "err_stat": 0.04392872433758027,
+   "err_total": 0.05382909898352304,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "pass",
+   "method_used": -0.018169394488522284,
+   "range_shift": null,
+   "flags": []
+  },
+  {
+   "wp": "5p0",
+   "pt": [
+    300,
+    400
+   ],
+   "status": "one-sided",
+   "pvalue": 0.9751521253224975,
+   "sf": null,
+   "err": null,
+   "err_stat": null,
+   "err_total": null,
+   "lower95": 0.9359673349710088,
+   "lower95_total": 0.9256939798665955,
+   "quoted": "limit",
+   "reason": "",
+   "closure": "biased",
+   "method_used": 0.03613959377221801,
+   "range_shift": null,
+   "flags": [
+    "closure bias",
+    "bias used as method shift"
+   ]
+  },
+  {
+   "wp": "1p0",
+   "pt": [
+    300,
+    400
+   ],
+   "status": "ok",
+   "pvalue": 0.8995324284061159,
+   "sf": 0.9584035600170172,
+   "err": 0.06666166723138583,
+   "err_stat": 0.0585012469180025,
+   "err_total": 0.06990959527674125,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "biased",
+   "method_used": 0.021061187850872562,
+   "range_shift": null,
+   "flags": [
+    "closure bias",
+    "bias used as method shift"
+   ]
+  },
+  {
+   "wp": "0p5",
+   "pt": [
+    300,
+    400
+   ],
+   "status": "ok",
+   "pvalue": 0.8887780082029249,
+   "sf": 0.9051262642340272,
+   "err": 0.058163537099856166,
+   "err_stat": 0.0510892054444661,
+   "err_total": 0.06257434147957006,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "biased",
+   "method_used": 0.023077070083429074,
+   "range_shift": null,
+   "flags": [
+    "closure bias",
+    "bias used as method shift"
+   ]
+  },
+  {
+   "wp": "5p0",
+   "pt": [
+    400,
+    800
+   ],
+   "status": "one-sided",
+   "pvalue": 0.97529536838934,
+   "sf": null,
+   "err": null,
+   "err_stat": null,
+   "err_total": null,
+   "lower95": 0.8924812696903027,
+   "lower95_total": 0.8921202185654658,
+   "quoted": "limit",
+   "reason": "",
+   "closure": "pass",
+   "method_used": -0.007882390302491382,
+   "range_shift": null,
+   "flags": []
+  },
+  {
+   "wp": "1p0",
+   "pt": [
+    400,
+    800
+   ],
+   "status": "ok",
+   "pvalue": 0.8158245570889857,
+   "sf": 0.9930332110054263,
+   "err": 0.11995422297437913,
+   "err_stat": 0.0993229516054421,
+   "err_total": 0.12251882882683764,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "biased",
+   "method_used": -0.02493687646263809,
+   "range_shift": null,
+   "flags": [
+    "closure bias"
+   ]
+  },
+  {
+   "wp": "0p5",
+   "pt": [
+    400,
+    800
+   ],
+   "status": "ok",
+   "pvalue": 0.39801375487088997,
+   "sf": 0.9166788586765474,
+   "err": 0.1046670831424677,
+   "err_stat": 0.0899924112316284,
+   "err_total": 0.10605078480681938,
+   "lower95": null,
+   "lower95_total": null,
+   "quoted": "sf",
+   "reason": "",
+   "closure": "pass",
+   "method_used": -0.017075440392272934,
+   "range_shift": null,
+   "flags": []
+  }
+ ]
+}

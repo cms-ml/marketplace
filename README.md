@@ -240,6 +240,20 @@ Experiment-neutral Python developer tooling for HEP work, with cmslpc notes: PEP
 | `cli-creator`       | Typer CLIs wired into pyproject.toml console scripts (uv + Hatch bootstrap, tests) |
 | `standalone-script` | Single-file PEP 723 scripts run by uv, with Typer CLIs (cmslpc-tested)             |
 
+---
+
+### `jet-calibration` (v0.1.0)
+
+Jet tagging scale factors for CMS analyses: a shared pass/fail template fit with closure tests, merged W and top tagging (AK8) and b tagging (AK4) from semileptonic ttbar, with comparison to the official BTV and JME corrections.
+
+**Skills:**
+
+| Skill             | Use when                                                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `boosted-wtop-sf` | Merged W and top tagging scale factors (AK8, ParticleNet) from the soft-drop mass in semileptonic ttbar                                          |
+| `btag-sf-ttbar`   | b-jet tagging scale factors (AK4, DeepJet) from semileptonic ttbar with top reconstruction and tag and probe                                     |
+| `jet-tagging-sf`  | Shared core for jet tagging scale factors, with the pass/fail template fit, closure tests and comparison to the official BTV and JME corrections |
+
 <!-- GENERATED:END -->
 
 ## Example: dimuon resonances on CMS Open Data

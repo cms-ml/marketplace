@@ -1,0 +1,18 @@
+{
+  "name": "jet-calibration",
+  "description": "Jet tagging scale factors for CMS analyses: a shared pass/fail template fit with closure tests, merged W and top tagging (AK8) and b tagging (AK4) from semileptonic ttbar, with comparison to the official BTV and JME corrections.",
+  "version": "0.1.0",
+  "homepage": "https://arxiv.org/abs/1712.07158",
+  "repository": "https://github.com/cms-ml/marketplace",
+  "license": "MIT",
+  "keywords": [
+    "CMS",
+    "scale factor",
+    "b tagging",
+    "W tagging",
+    "top tagging",
+    "ParticleNet",
+    "DeepJet",
+    "calibration"
+  ]
+}
